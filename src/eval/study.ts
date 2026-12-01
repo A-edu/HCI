@@ -207,7 +207,7 @@ export const TASKS: Task[] = [
 
 export const START: Record<TaskId, string> = {
   t1: "/spl/calculator",
-  t2: "/spl/calculator",
+  t2: "/spl/business",
   t3: "/haraj/filters",
   t4: "/haraj/filters",
   t5: "/haraj/search?ymin=2025&ymax=2025&kmax=50000",
