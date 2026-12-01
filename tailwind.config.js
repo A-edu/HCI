@@ -4,7 +4,7 @@ export default {
   content: ["./index.html", "./src/**/*.{ts,tsx}"],
   theme: {
     extend: {
-      fontFamily: { sans: ['"IBM Plex Sans Arabic"', "system-ui", "sans-serif"], thmanyah: ['"Thmanyah Sans"', "-apple-system", "system-ui", "sans-serif"] },
+      fontFamily: { sans: ['"IBM Plex Sans Arabic"', "system-ui", "sans-serif"], thmanyah: ['"Thmanyah Sans"', "-apple-system", "system-ui", "sans-serif"], ev: ['"Schibsted Grotesk Variable"', "system-ui", "sans-serif"] },
       colors: {
         "background": {
           "DEFAULT": "rgb(var(--background) / <alpha-value>)",
@@ -37,6 +37,21 @@ export default {
           "on-primary": "rgb(var(--text-on-primary) / <alpha-value>)",
           "on-action": "rgb(var(--text-on-action) / <alpha-value>)",
           "tertiary": "rgb(var(--text-tertiary) / <alpha-value>)",
+        },
+        ev: {
+          paper: "#F4F5F2",
+          card: "#FFFFFF",
+          ink: "#18212B",
+          muted: "#5E6873",
+          faint: "#8B949C",
+          rule: "#D9DCD8",
+          wash: "#EBEDE8",
+          cobalt: "#2343D6",
+          cobaltdeep: "#1A33A8",
+          cobaltsoft: "#E7EBFB",
+          ok: "#1F7A4D",
+          warn: "#A0620B",
+          bad: "#B3261E",
         },
         hj: {
           bg: "#1e1f2c",

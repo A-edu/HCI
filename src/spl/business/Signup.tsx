@@ -4,6 +4,7 @@ import { Check, ArrowLeft, ArrowRight, Building2, Briefcase, Home, CircleCheck, 
 import { SplLayout } from "../SplLayout";
 import { CITIES } from "../pricing";
 import { BUNDLES, ECOM, PLATFORMS, type Platform } from "./plans";
+import { track } from "../../eval/track";
 
 type BizType = "company" | "freelance" | "family";
 
@@ -41,6 +42,7 @@ export default function Signup() {
   const [pay, setPay] = useState<"mada" | "apple" | "card">("mada");
 
   useEffect(() => { window.scrollTo(0, 0); }, [step]);
+  useEffect(() => { if (step === 3) track("spl.signup", { plan, platform, cod, biz, bundle, handover }); }, [step]); // eslint-disable-line
 
   const t = types.find((x) => x.v === biz);
   const errs: Partial<Record<keyof typeof f, string>> = {};

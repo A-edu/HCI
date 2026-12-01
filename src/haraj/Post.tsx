@@ -1,9 +1,10 @@
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { Car as CarIcon, Wrench, Truck, Bike, Building2, Home, Smartphone, Sofa, PawPrint, Package, HandHelping, ShoppingBag, ArrowLeft, AlertTriangle, CircleCheck, Info, ArrowRight, Search } from "lucide-react";
 import { HarajLayout } from "./HarajLayout";
 import { PostRow } from "./Filters";
 import { MODELS, CITIES, fmt, type Car, type Fuel, type Trans } from "./data";
+import { track } from "../eval/track";
 
 const W = "https://thumb.wikimedia.org/wikipedia/commons/thumb/";
 const PREVIEW_IMG: Record<string, string> = {
@@ -64,6 +65,8 @@ export default function Post() {
     else if (km < 1000 && age >= 1) kmIssue = { level: "warn", text: `أدخلت ${fmt(km)} كم لسيارة ${year}. يبدو أنك كتبت الرقم بالآلاف.`, fix: km * 1000 };
     else if (age >= 4 && km < age * 3000) kmIssue = { level: "warn", text: `${fmt(km)} كم منخفض جداً لسيارة عمرها ${age} سنوات. تأكد من الرقم.` };
   }
+  const warnFix = kmIssue?.fix;
+  useEffect(() => { if (warnFix !== undefined) track("haraj.km_warn", { km, fix: warnFix, year }); }, [warnFix]); // eslint-disable-line
   const kmOk = isNew || (km !== null && km >= 0 && (!kmIssue || (kmIssue.level === "warn" && confirmKm)));
   const title = `${brand} ${model} ${year}`;
   const carReady = kmOk;
@@ -198,7 +201,7 @@ export default function Post() {
                   </>
                 )}
                 <div className="flex justify-end">
-                  <button disabled={what === "car" ? !carReady : !partName.trim()} onClick={() => setDone(true)} className="h-12 px-12 rounded-lg bg-primary font-bold text-[16px] disabled:opacity-40">نشر العرض</button>
+                  <button disabled={what === "car" ? !carReady : !partName.trim()} onClick={() => { track("haraj.post", { what, brand, model, year, km, isNew }); setDone(true); }} className="h-12 px-12 rounded-lg bg-primary font-bold text-[16px] disabled:opacity-40">نشر العرض</button>
                 </div>
               </div>
 

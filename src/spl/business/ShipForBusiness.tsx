@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Check, X, ArrowLeft, Sparkles, ChevronDown } from "lucide-react";
 import { SplLayout } from "../SplLayout";
+import { track } from "../../eval/track";
 import { BUNDLES, ECOM, PLATFORMS, VOLUMES, recommend, type Platform, type PlanKind, type Volume } from "./plans";
 
 function Chip({ on, onClick, children }: { on: boolean; onClick: () => void; children: ReactNode }) {
@@ -66,6 +67,7 @@ export default function ShipForBusiness() {
     () => (volume && cod !== null && platform ? recommend(volume, cod, platform) : null),
     [volume, cod, platform]
   );
+  useEffect(() => { if (rec) track("spl.biz_rec", { volume, cod, platform, kind: rec.kind }); }, [rec]); // eslint-disable-line
   const answered = [volume, cod, platform].filter((x) => x !== null).length;
 
   const go = (kind: PlanKind, bundleId?: string) => {

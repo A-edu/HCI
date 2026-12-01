@@ -32,6 +32,13 @@ export default function Home() {
             )
           )}
         </div>
+        <Link to="/eval" className="mt-4 flex items-center justify-between rounded-xl bg-slate-900 p-5 text-white hover:bg-slate-800 transition">
+          <div dir="ltr" className="text-left">
+            <div className="text-xs text-slate-400">Usability study</div>
+            <div className="text-lg font-semibold mt-1">Evaluation form</div>
+          </div>
+          <span dir="ltr" className="text-sm text-slate-300">/eval</span>
+        </Link>
       </div>
     </div>
   );

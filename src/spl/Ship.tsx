@@ -4,6 +4,7 @@ import { Check, ArrowLeft, ArrowRight, Store, Truck, MapPin, Package, FileText, 
 import { SplLayout } from "./SplLayout";
 import { arrival, fmtKg } from "./pricing";
 import { useShipment } from "./shipment";
+import { track } from "../eval/track";
 
 const PICKUP_FEE = 15;
 const field =
@@ -165,7 +166,7 @@ export default function Ship() {
 
                 <div className="flex justify-between">
                   <button onClick={() => setStep(0)} className="h-12 px-6 flex items-center gap-2 text-spl-deep font-semibold"><ArrowRight size={18} /> رجوع</button>
-                  <button onClick={() => { setStep(2); window.scrollTo({ top: 0, behavior: "smooth" }); }}
+                  <button onClick={() => { track("spl.shipped", { service: shipment.service.id, price: shipment.service.price, kg: shipment.chargeableKg, from: shipment.from, to: shipment.to, shipType: shipment.type, dest: shipment.dest, handover, total }); setStep(2); window.scrollTo({ top: 0, behavior: "smooth" }); }}
                     className="h-12 px-10 bg-spl-sky text-white font-bold">ادفع {total} ريال</button>
                 </div>
               </>
